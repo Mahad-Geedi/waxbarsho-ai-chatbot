@@ -1,5 +1,14 @@
 import { BsFillSendFill } from "react-icons/bs"
 import { useState } from "react"
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
+// initalialize gemini AI
+const genAI = new GoogleGenerativeAI("AIzaSyDjA1e7lim_oWZUJ3pqhixO7cAUCuLb6q0");
+const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+const prompt = "Hello, how are you doing to day"
+const result = await model.generateContent(prompt)
+console.log(result.response.text())
+
 
 const App =()=> {
   const [loading, setLoading] = useState(false)
